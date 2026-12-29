@@ -1,0 +1,6 @@
+{
+  "name": "Engineer Checklist",
+  "description": "Personal customizable Data & AI Engineering checklist with real-calendar streak tracking",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
