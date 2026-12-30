@@ -78,7 +78,10 @@ import com.example.ui.components.CompletionCheckControl
 import com.example.ui.components.ConfirmDeleteDialog
 import com.example.ui.components.JourneyCard
 import com.example.ui.components.JourneyLinearBar
+import com.example.ui.components.ProRoadmapCsvSection
 import com.example.ui.components.RoadmapItemEditorDialog
+import com.example.ui.components.RoadmapResourcesSection
+import com.example.ui.components.isRichResourceNote
 import com.example.ui.theme.ComicInkBlack
 import com.example.ui.theme.JourneyTheme
 
@@ -98,6 +101,7 @@ fun RoadmapScreen(
     val trackAccent = when (activeTrack) {
         RoadmapTrack.DATA_ENGINEER -> extra.badgeCyan
         RoadmapTrack.AI_PRODUCT -> extra.highlightYellow
+        RoadmapTrack.DE_JOB_SWITCH_PRO -> extra.badgeBlush
     }
 
     var collapsedKeys by rememberSaveable { mutableStateOf(setOf<String>()) }
@@ -237,6 +241,13 @@ fun RoadmapScreen(
                         onEditItem = { editingItem = it },
                         onDeleteItem = { deletingItem = it }
                     )
+                }
+            }
+
+            if (activeTrack == RoadmapTrack.DE_JOB_SWITCH_PRO) {
+                item(key = "pro_csv_sheet_viewer") {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    ProRoadmapCsvSection(assetFileName = "de_roadmap_azure.csv")
                 }
             }
         }
@@ -387,6 +398,7 @@ private fun TrackSwitcherDropdown(
                 val optionAccent = when (track) {
                     RoadmapTrack.DATA_ENGINEER -> extra.badgeCyan
                     RoadmapTrack.AI_PRODUCT -> extra.highlightYellow
+                    RoadmapTrack.DE_JOB_SWITCH_PRO -> extra.badgeBlush
                 }
                 DropdownMenuItem(
                     text = {
@@ -667,7 +679,7 @@ private fun MinimalRoadmapItemCard(
                         color = if (item.isCompleted) extra.textMuted else MaterialTheme.colorScheme.onSurface,
                         textDecoration = if (item.isCompleted) TextDecoration.LineThrough else TextDecoration.None
                     )
-                    if (item.resourceNote.isNotBlank()) {
+                    if (item.resourceNote.isNotBlank() && !isRichResourceNote(item.resourceNote)) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = item.resourceNote,
@@ -761,6 +773,15 @@ private fun MinimalRoadmapItemCard(
                         }
                     }
                 }
+            }
+
+            if (item.resourceNote.isNotBlank() && isRichResourceNote(item.resourceNote)) {
+                RoadmapResourcesSection(
+                    itemKey = item.id,
+                    rawNote = item.resourceNote,
+                    accentColor = accentColor,
+                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = if (subtopics.isEmpty()) 0.dp else 4.dp)
+                )
             }
         }
     }

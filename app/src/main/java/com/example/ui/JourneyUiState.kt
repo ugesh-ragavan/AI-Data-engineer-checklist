@@ -134,6 +134,14 @@ data class JourneyUiState(
         get() = if (roadmapTotalItemCount == 0) 0f else dataTrackCompletedCount.toFloat() / roadmapTotalItemCount
     val aiTrackCombinedShare: Float
         get() = if (roadmapTotalItemCount == 0) 0f else aiTrackCompletedCount.toFloat() / roadmapTotalItemCount
+    val deProTrackCompletedCount: Int
+        get() = roadmapTrackProgressMap[RoadmapTrack.DE_JOB_SWITCH_PRO]?.first ?: 0
+    val deProTrackTotalCount: Int
+        get() = roadmapTrackProgressMap[RoadmapTrack.DE_JOB_SWITCH_PRO]?.second ?: 0
+    val deProTrackPendingCount: Int
+        get() = (deProTrackTotalCount - deProTrackCompletedCount).coerceAtLeast(0)
+    val deProTrackCombinedShare: Float
+        get() = if (roadmapTotalItemCount == 0) 0f else deProTrackCompletedCount.toFloat() / roadmapTotalItemCount
     val selectedCalendarLog: DailyLogEntity?
         get() = dailyLogsByEpochDay[selectedCalendarEpochDay]
     val aiCertifications: List<CertificationEntity>

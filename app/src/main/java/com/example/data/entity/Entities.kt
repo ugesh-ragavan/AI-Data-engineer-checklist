@@ -137,8 +137,13 @@ enum class RoadmapTrack(val key: String, val label: String, val shortLabel: Stri
     ),
     AI_PRODUCT(
         key = "AI_PRODUCT",
-        label = "Get started with AI to build a complete AI product",
-        shortLabel = "AI Product"
+        label = "Become AI Engineer",
+        shortLabel = "Become AI Engineer"
+    ),
+    DE_JOB_SWITCH_PRO(
+        key = "DE_JOB_SWITCH_PRO",
+        label = "DE job switch pro",
+        shortLabel = "DE Job Switch Pro"
     );
 
     companion object {

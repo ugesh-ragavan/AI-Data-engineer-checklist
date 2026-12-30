@@ -48,6 +48,7 @@ class SettingsRepository(private val context: Context) {
         val AI_ROADMAP_SEED_VERSION = intPreferencesKey("ai_roadmap_seed_version")
         val APP_NAME_MIGRATED_CHECKLIST = booleanPreferencesKey("app_name_migrated_checklist")
         val CERTIFICATIONS_SEEDED = booleanPreferencesKey("certifications_seeded")
+        val DE_JOB_SWITCH_PRO_SEEDED = booleanPreferencesKey("de_job_switch_pro_seeded")
     }
 
     val settingsFlow: Flow<UserSettings> = context.journeyDataStore.data.map { prefs ->
@@ -180,4 +181,12 @@ class SettingsRepository(private val context: Context) {
     suspend fun markCertificationsSeeded() {
         context.journeyDataStore.edit { it[Keys.CERTIFICATIONS_SEEDED] = true }
     }
+
+    suspend fun hasSeededDeJobSwitchPro(): Boolean =
+        context.journeyDataStore.data.map { it[Keys.DE_JOB_SWITCH_PRO_SEEDED] ?: false }.first()
+
+    suspend fun markDeJobSwitchProSeeded() {
+        context.journeyDataStore.edit { it[Keys.DE_JOB_SWITCH_PRO_SEEDED] = true }
+    }
 }
+

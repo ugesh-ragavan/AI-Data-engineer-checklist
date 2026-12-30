@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -87,6 +89,7 @@ import com.example.ui.theme.ComicInkBlack
 import com.example.ui.theme.JourneyTheme
 import com.example.util.CalendarDateUtil
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DashboardScreen(
     state: JourneyUiState,
@@ -228,7 +231,7 @@ fun DashboardScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "BOTH CAREER TRACKS",
+                                text = "ALL CAREER TRACKS",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = extra.textMuted,
                                 fontWeight = FontWeight.Bold
@@ -241,9 +244,9 @@ fun DashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 SharedTrackMiniPill(
                                     label = "DE",
@@ -257,12 +260,18 @@ fun DashboardScreen(
                                     total = state.aiTrackTotalCount,
                                     dotColor = extra.highlightYellow
                                 )
+                                SharedTrackMiniPill(
+                                    label = "Pro",
+                                    completed = state.deProTrackCompletedCount,
+                                    total = state.deProTrackTotalCount,
+                                    dotColor = extra.badgeBlush
+                                )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             val streakNote = when {
-                                state.isTodayActiveForStreak -> "Today logged across DE + AI! Streak: ${state.autoStreakCount}d."
-                                state.autoStreakCount > 0 -> "Log any DE, AI, project, or note today for ${state.autoStreakCount + 1}d!"
-                                else -> "Tick any DE/AI item or save a note to start your streak."
+                                state.isTodayActiveForStreak -> "Today logged across all tracks! Streak: ${state.autoStreakCount}d."
+                                state.autoStreakCount > 0 -> "Log any track, project, cert, or note today for ${state.autoStreakCount + 1}d!"
+                                else -> "Tick any item or save a note to start your streak."
                             }
                             Text(
                                 text = streakNote,
@@ -275,10 +284,12 @@ fun DashboardScreen(
                         AnimatedProgressRing(
                             progress = state.dataTrackCombinedShare,
                             secondaryProgress = state.aiTrackCombinedShare,
+                            tertiaryProgress = state.deProTrackCombinedShare,
                             size = 98.dp,
                             strokeWidth = 11.dp,
                             indicatorColor = extra.badgeCyan,
                             secondaryIndicatorColor = extra.highlightYellow,
+                            tertiaryIndicatorColor = extra.badgeBlush,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -344,7 +355,7 @@ fun DashboardScreen(
                     MetricTile(
                         title = "STRUCK OUT",
                         value = state.roadmapTotalCompletedCount,
-                        caption = "DE ${state.dataTrackCompletedCount} • AI ${state.aiTrackCompletedCount} (both tracks)",
+                        caption = "DE ${state.dataTrackCompletedCount} • AI ${state.aiTrackCompletedCount} • Pro ${state.deProTrackCompletedCount}",
                         accent = extra.success,
                         icon = Icons.Rounded.CheckCircle,
                         modifier = Modifier.weight(1f)
@@ -352,7 +363,7 @@ fun DashboardScreen(
                     MetricTile(
                         title = "ON DECK",
                         value = state.roadmapPendingCount,
-                        caption = "DE ${state.dataTrackPendingCount} • AI ${state.aiTrackPendingCount} (both tracks)",
+                        caption = "DE ${state.dataTrackPendingCount} • AI ${state.aiTrackPendingCount} • Pro ${state.deProTrackPendingCount}",
                         accent = MaterialTheme.colorScheme.secondary,
                         icon = Icons.Rounded.TaskAlt,
                         modifier = Modifier.weight(1f)
@@ -360,7 +371,7 @@ fun DashboardScreen(
                 }
             }
 
-            // Both Roadmap Tracks snapshot cards
+            // All Roadmap Tracks snapshot cards
             item {
                 SectionHeader(
                     title = "Roadmap Tracks",
@@ -376,6 +387,7 @@ fun DashboardScreen(
                         val accent = when (track) {
                             RoadmapTrack.DATA_ENGINEER -> extra.badgeCyan
                             RoadmapTrack.AI_PRODUCT -> extra.highlightYellow
+                            RoadmapTrack.DE_JOB_SWITCH_PRO -> extra.badgeBlush
                         }
                         JourneyCard(
                             onClick = { onOpenRoadmapTrack(track) },
@@ -675,7 +687,7 @@ private fun RealCalendarStreakCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${CalendarDateUtil.formatFullDate(selectedEpochDay)} • $activeCountInWindow/5 active • DE + AI",
+                    text = "${CalendarDateUtil.formatFullDate(selectedEpochDay)} • $activeCountInWindow/5 active • All tracks",
                     style = MaterialTheme.typography.bodySmall,
                     color = extra.textMuted,
                     maxLines = 1,

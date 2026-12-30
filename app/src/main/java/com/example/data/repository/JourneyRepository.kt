@@ -30,6 +30,7 @@ import com.example.data.preferences.UserSettings
 import com.example.data.seed.SyllabusSeedData
 import com.example.data.seed.seedAiProductRoadmap
 import com.example.data.seed.seedCertifications
+import com.example.data.seed.seedDeJobSwitchProRoadmap
 import com.example.data.seed.seedRoadmapItems
 import com.example.util.CalendarDateUtil
 import kotlinx.coroutines.Dispatchers
@@ -99,6 +100,7 @@ class JourneyRepository(
         settingsRepository.markWeek9Seeded()
         settingsRepository.markRoadmapTracksSeeded()
         settingsRepository.setAiRoadmapSeedVersion(CURRENT_AI_ROADMAP_SEED_VERSION)
+        settingsRepository.markDeJobSwitchProSeeded()
         settingsRepository.markCertificationsSeeded()
     }
 
@@ -117,6 +119,7 @@ class JourneyRepository(
             }
             settingsRepository.markRoadmapTracksSeeded()
             settingsRepository.setAiRoadmapSeedVersion(CURRENT_AI_ROADMAP_SEED_VERSION)
+            settingsRepository.markDeJobSwitchProSeeded()
             return
         }
         if (settingsRepository.getAiRoadmapSeedVersion() < CURRENT_AI_ROADMAP_SEED_VERSION) {
@@ -126,6 +129,16 @@ class JourneyRepository(
             }
             settingsRepository.setAiRoadmapSeedVersion(CURRENT_AI_ROADMAP_SEED_VERSION)
         }
+        ensureDeJobSwitchProSeededIfNeeded()
+    }
+
+    private suspend fun ensureDeJobSwitchProSeededIfNeeded() {
+        val count = dao.getRoadmapItemCountByTrack(RoadmapTrack.DE_JOB_SWITCH_PRO.key)
+        if (settingsRepository.hasSeededDeJobSwitchPro() && count > 0) return
+        if (count == 0) {
+            dao.insertRoadmapItems(seedDeJobSwitchProRoadmap())
+        }
+        settingsRepository.markDeJobSwitchProSeeded()
     }
 
     private companion object {

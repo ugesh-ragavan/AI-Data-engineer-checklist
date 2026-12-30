@@ -164,6 +164,9 @@ interface JourneyDao {
     @Query("SELECT COUNT(*) FROM roadmap_items")
     suspend fun getRoadmapItemCount(): Int
 
+    @Query("SELECT COUNT(*) FROM roadmap_items WHERE trackKey = :trackKey")
+    suspend fun getRoadmapItemCountByTrack(trackKey: String): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRoadmapItem(item: RoadmapItemEntity): Long
 

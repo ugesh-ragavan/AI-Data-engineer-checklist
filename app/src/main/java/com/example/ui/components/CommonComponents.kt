@@ -325,10 +325,12 @@ fun AnimatedProgressRing(
     indicatorColor: Color = JourneyTheme.extraColors.highlightYellow,
     secondaryProgress: Float = 0f,
     secondaryIndicatorColor: Color = JourneyTheme.extraColors.badgeCyan,
+    tertiaryProgress: Float = 0f,
+    tertiaryIndicatorColor: Color = JourneyTheme.extraColors.badgeBlush,
     centerContent: @Composable () -> Unit
 ) {
     val extra = JourneyTheme.extraColors
-    val totalProgress = (progress + secondaryProgress).coerceIn(0f, 1f)
+    val totalProgress = (progress + secondaryProgress + tertiaryProgress).coerceIn(0f, 1f)
     val animatedPrimary by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
         animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessLow),
@@ -338,6 +340,11 @@ fun AnimatedProgressRing(
         targetValue = secondaryProgress.coerceIn(0f, (1f - progress).coerceAtLeast(0f)),
         animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessLow),
         label = "comic_progress_ring_secondary"
+    )
+    val animatedTertiary by animateFloatAsState(
+        targetValue = tertiaryProgress.coerceIn(0f, (1f - progress - secondaryProgress).coerceAtLeast(0f)),
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessLow),
+        label = "comic_progress_ring_tertiary"
     )
     var prevProgress by remember { mutableFloatStateOf(totalProgress) }
     val ringPop = remember { Animatable(1f) }
@@ -361,9 +368,10 @@ fun AnimatedProgressRing(
         Canvas(modifier = Modifier.size(size)) {
             val outerStroke = Stroke(width = strokeWidth.toPx() + 4.dp.toPx(), cap = StrokeCap.Round)
             val innerStroke = Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round)
+            val activeSegments = listOf(animatedPrimary, animatedSecondary, animatedTertiary).count { it > 0.001f }
             val segStroke = Stroke(
                 width = strokeWidth.toPx(),
-                cap = if (animatedPrimary > 0f && animatedSecondary > 0f) StrokeCap.Butt else StrokeCap.Round
+                cap = if (activeSegments > 1) StrokeCap.Butt else StrokeCap.Round
             )
             drawArc(
                 color = extra.inkStroke,
@@ -381,6 +389,7 @@ fun AnimatedProgressRing(
             )
             val primarySweep = animatedPrimary * 360f
             val secondarySweep = animatedSecondary * 360f
+            val tertiarySweep = animatedTertiary * 360f
             if (animatedPrimary > 0f) {
                 drawArc(
                     color = indicatorColor,
@@ -395,6 +404,15 @@ fun AnimatedProgressRing(
                     color = secondaryIndicatorColor,
                     startAngle = -90f + primarySweep,
                     sweepAngle = secondarySweep,
+                    useCenter = false,
+                    style = segStroke
+                )
+            }
+            if (animatedTertiary > 0f) {
+                drawArc(
+                    color = tertiaryIndicatorColor,
+                    startAngle = -90f + primarySweep + secondarySweep,
+                    sweepAngle = tertiarySweep,
                     useCenter = false,
                     style = segStroke
                 )

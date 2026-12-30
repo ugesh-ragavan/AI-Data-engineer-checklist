@@ -1,0 +1,130 @@
+Day,Focus Area,Topics to Learn,Practice Task,Resources / Questions
+1,"SQL Basics,Filtering"," SQL BASICS (WHERE,ORDER BY, LIMIT, DISTINCT) First go through all SQL Function and there use cases-visit these pages-https://www.w3schools.com/sql/,https://www.geeksforgeeks.org/sql/sql-tutorial/",Solve atleast 5-10 SQL queries daily maintain a error log whichever problem u cant solve by your own and see solution note them down and solve it again after 1 week,"https://leetcode.com/problems/recyclable-and-low-fat-products/
+https://leetcode.com/problems/find-customer-referee/
+https://leetcode.com/problems/big-countries/
+https://leetcode.com/problems/article-views-i/
+https://leetcode.com/problems/invalid-tweets/https://leetcode.com/problems/not-boring-movies/
+https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/
+https://leetcode.com/problems/customers-who-never-order/
+https://leetcode.com/problems/classes-more-than-5-students/
+https://leetcode.com/problems/average-selling-price/"
+2,SQL Aggregation,"COUNT, SUM, AVG, MIN, MAX, LAG, LEAD",Aggregation,"https://leetcode.com/problems/average-time-of-process-per-machine/
+https://leetcode.com/problems/confirmation-rate/
+https://leetcode.com/problems/queries-quality-and-percentage/
+https://leetcode.com/problems/percentage-of-users-attended-a-contest/
+https://leetcode.com/problems/monthly-transactions-i/"
+3,GROUP BY,"GROUP BY, HAVING",Solve grouped queries,"https://leetcode.com/problems/managers-with-at-least-5-direct-reports/
+https://leetcode.com/problems/product-sales-analysis-iii/
+https://leetcode.com/problems/immediate-food-delivery-ii/
+https://leetcode.com/problems/game-play-analysis-iv/
+https://leetcode.com/problems/monthly-transactions-i/"
+4, Joins,"INNER JOIN, LEFT JOIN,RIGHT JOIN, FULL JOIN",Join practice,"https://leetcode.com/problems/combine-two-tables/
+https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/
+https://leetcode.com/problems/product-sales-analysis-i/
+https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/
+https://leetcode.com/problems/rising-temperature/https://leetcode.com/problems/employees-earning-more-than-their-managers/
+https://leetcode.com/problems/sales-person/
+https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/
+https://leetcode.com/problems/tree-node/
+https://leetcode.com/problems/exchange-seats/https://leetcode.com/problems/duplicate-emails/
+https://leetcode.com/problems/employees-earning-more-than-their-managers/
+https://leetcode.com/problems/friend-requests-i-overall-acceptance-rate/
+https://leetcode.com/problems/consecutive-numbers/
+https://leetcode.com/problems/human-traffic-of-stadium/"
+5,Self Joins,Self joins & aliases,Employee hierarchy queries,"https://leetcode.com/problems/duplicate-emails/
+https://leetcode.com/problems/employees-earning-more-than-their-managers/
+https://leetcode.com/problems/friend-requests-i-overall-acceptance-rate/
+https://leetcode.com/problems/consecutive-numbers/
+https://leetcode.com/problems/human-traffic-of-stadium/"
+6,Subqueries,Nested queries,Solve subquery problems,"https://leetcode.com/problems/customers-who-never-order/
+https://leetcode.com/problems/second-highest-salary/
+https://leetcode.com/problems/nth-highest-salary/
+https://leetcode.com/problems/department-highest-salary/
+https://leetcode.com/problems/product-price-at-a-given-date/"
+7,CTEs,Common Table Expressions,"Recursive & normal CTEs,Recursive CTE and Date Table creation is must","https://leetcode.com/problems/rank-scores/
+https://leetcode.com/problems/department-top-three-salaries/
+https://leetcode.com/problems/last-person-to-fit-in-the-bus/
+https://leetcode.com/problems/count-salary-categories/
+https://leetcode.com/problems/employees-whose-manager-left-the-company/"
+8,Window Functions,"ROW_NUMBER, RANK, DENSE_RANK",Ranking problems,"https://leetcode.com/problems/rank-scores/
+https://leetcode.com/problems/department-top-three-salaries/
+https://leetcode.com/problems/human-traffic-of-stadium/
+https://leetcode.com/problems/exchange-seats/
+https://leetcode.com/problems/consecutive-numbers/"
+,Cover production level concepts ,"Execution plans-EXPLAIN AND EXPLAIN ANALYZE , Indexing strategies, Join optimization, Transaction Controls",Understand this concept first and use ai to ask follow up question so you will ready for indepth grilling,https://builtin.com/data-science/advanced-sql
+9,Python Basics,"Variables, Data Types (int, float, str, bool, list, tuple, dict, set), Type Conversion, Input/Output, Arithmetic Operators, Comparison Operators, Logical Operators, Membership Operators, String Basics, String Slicing, String Methods (split, join, replace, strip, lower, upper), Type Checking (type(), isinstance())","After completing sql,focus on python pyspark and data modelling Create calculator, reverse string program, count vowels, check palindrome, number guessing game","Visit these page-https://www.geeksforgeeks.org/data-science/data-science-with-python-tutorial/, https://leetcode.com/problems/two-sum/ ; https://leetcode.com/problems/palindrome-number/ ; https://leetcode.com/problems/fizz-buzz/ ; https://leetcode.com/problems/richest-customer-wealth/ ; https://leetcode.com/problems/remove-element/"
+10,Python Loops & Conditions,"if-else, nested if, for loop, while loop, break, continue, pass, range(), enumerate(), zip(), list comprehension basics, nested loops, pattern printing, ternary operator","Star pattern programs, multiplication table, prime number checker, Armstrong number, Fibonacci series","https://leetcode.com/problems/contains-duplicate/ ; https://leetcode.com/problems/valid-anagram/ ; https://leetcode.com/problems/running-sum-of-1d-array/ ; https://leetcode.com/problems/find-numbers-with-even-number-of-digits/ ; https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/, Youtube link-https://youtu.be/ZvU7lupoXQE?si=FyVk53vD4oWeNuKB"
+11,Functions & Modules,"Function definition, parameters, return statement, positional arguments, keyword arguments, default arguments, *args, **kwargs, lambda functions, recursion basics, scope (local/global), importing modules, built-in modules (math, os, datetime, random)","Build calculator using functions, recursive factorial, recursive Fibonacci, custom utility module",https://leetcode.com/problems/shuffle-the-array/ ; https://leetcode.com/problems/concatenation-of-array/ ; https://leetcode.com/problems/build-array-from-permutation/ ; https://leetcode.com/problems/number-of-good-pairs/ ; https://leetcode.com/problems/final-value-of-variable-after-performing-operations/
+12,Data Structures and Algorithm,"Lists, Tuples, Dictionaries, Sets, List Comprehensions, Nested Lists, Dictionary Comprehension, Set Operations, Sorting, Counter, defaultdict, deque, Stack using List, Queue using deque","Frequency counter, remove duplicates, top occurring elements, implement stack and queue, student management system",https://leetcode.com/problems/contains-duplicate/ ; https://leetcode.com/problems/intersection-of-two-arrays/ ; https://leetcode.com/problems/majority-element/ ; https://leetcode.com/problems/top-k-frequent-elements/ ; https://leetcode.com/problems/group-anagrams/
+13,"File Handling, String Manipulation","File modes (r,w,a,r+), open(), read(), readline(), readlines(), write(), append(), with statement, exception handling, try-except-finally, CSV basics, working with logs, path handling using os module","Read CSV file, count words in text file, build log parser, write report to file, create CSV writer",https://leetcode.com/problems/valid-parentheses/ ; https://leetcode.com/problems/reverse-string/ ; https://leetcode.com/problems/length-of-last-word/ ; https://leetcode.com/problems/first-unique-character-in-a-string/ ; https://leetcode.com/problems/excel-sheet-column-number/
+14,JSON Parsing,"JSON structure, json.load(), json.loads(), json.dump(), json.dumps(), nested JSON parsing, traversing JSON, handling API responses, converting JSON to dict, dict to JSON, extracting nested attributes","Parse employee JSON, API response parser, JSON to CSV converter, nested JSON extractor",https://leetcode.com/problems/roman-to-integer/ ; https://leetcode.com/problems/valid-palindrome/ ; https://leetcode.com/problems/isomorphic-strings/ ; https://leetcode.com/problems/word-pattern/ ; https://leetcode.com/problems/ransom-note/ https://leetcode.com/problems/group-anagrams/ ; https://leetcode.com/problems/top-k-frequent-elements/
+15,Regex Basics,"Regex syntax, character classes, quantifiers (*,+,?), anchors (^,$), groups, capturing groups, lookahead/lookbehind, re module (search, match, findall, sub)","Extract emails, phone numbers, URLs, log parsing","https://regexone.com/ ; https://leetcode.com/problems/valid-palindrome/ ; https://leetcode.com/problems/detect-capital/ ; https://leetcode.com/problems/valid-word-abbreviation/,https://www.youtube.com/watch?v=sHw5hLYFaIw"
+16,APIs,"REST APIs, HTTP methods (GET, POST, PUT, DELETE), status codes, headers, authentication, requests library, JSON responses","Consume public weather API, GitHub API, REST Countries API",https://requests.readthedocs.io/en/latest/ ; https://leetcode.com/problems/design-hashmap/ ; https://leetcode.com/problems/logger-rate-limiter/
+18,Mini Project,"JSON parsing, CSV writing, file handling, exception handling, modular coding, Git basics",Build JSON → CSV converter and upload to GitHub,https://www.youtube.com/watch?v=mKSWAlvXSmw
+19,Data Modelling,"PostgreSQL: CREATE TABLE, constraints, indexes, EXPLAIN, transactions, views, stored
+procedures
+Data Modeling: normalization (1NF, 2NF, 3NF), ER diagrams, primary/foreign keys,
+one-to-many/many-to-many relationships",Data modelling and data warehousing concept is must,https://www.youtube.com/watch?v=K7C1sWKQU-o&t=8s
+19,ETL Concepts,"ETL vs ELT, Source systems, Data ingestion, Data transformation, Data validation, Data loading, CDC concepts, Batch ETL",Draw ETL architecture and explain each stage,https://www.ibm.com/topics/etl ; https://www.integrate.io/blog/etl-vs-elt/
+20,Data Pipelines,"Batch processing, Streaming processing, Pipeline orchestration, DAG concepts, Pipeline monitoring, Scheduling,ETL concepts: extract, transform, load, batch vs streaming, full load vs incremental load,
+
+idempotency, backfills
+Apache Airflow: DAGs, tasks, operators, scheduling, XComs, task dependencies, retries,
+sensors, connections
+dbt: models, sources, refs, tests, seeds, snapshots, materializations (table/view/incremental),
+Jinja templating
+Data Quality: null checks, schema validation, row counts, freshness checks, Great
+Expectations basics",Design pipeline from API → CSV → Database,"https://airflow.apache.org/docs/ ; https://learn.microsoft.com/en-us/azure/data-factory/,youtube link-https://youtu.be/Y_vQyMljDsE?si=3LGRgPqwRUfylU8f"
+21,Data Warehousing,"OLTP vs OLAP, Facts, Dimensions, Surrogate keys, Slowly Changing Dimensions (SCD), Data marts",Design warehouse for e-commerce company,"https://www.snowflake.com/guides/data-warehouse/ ; https://leetcode.com/problems/customers-who-never-order/,Youtube-https://youtu.be/HKcEyHF1U00?si=PP9fyR7PAHSuaL6h"
+22,Schema Design,"Star Schema, Snowflake Schema, Fact tables, Dimension tables, Grain definition, Surrogate keys",Create sales warehouse schema diagram,https://www.geeksforgeeks.org/star-schema/ ; https://www.geeksforgeeks.org/snowflake-schema/
+23,SQL Revision,"Joins, Subqueries, CTEs, Window Functions, Ranking Functions, Aggregate Functions, CASE statements",Solve 10 SQL interview problems,https://leetcode.com/problemset/database/ ; https://leetcode.com/problems/department-highest-salary/ ; https://leetcode.com/problems/rank-scores/ ; https://leetcode.com/problems/consecutive-numbers/
+24,PySpark Introduction,"Spark architecture, Driver, Executor, Cluster Manager, SparkSession, RDD vs DataFrame",Install PySpark and create first DataFrame,https://spark.apache.org/docs/latest/api/python/ ; https://spark.apache.org/docs/latest/quick-start.html
+25,DataFrames,"Create DataFrame, Read CSV/JSON, Schema inference, show(), printSchema(), select(), describe()",Read employee CSV and perform analysis,https://spark.apache.org/docs/latest/sql-programming-guide.html
+26,Transformations,"select(), filter(), where(), withColumn(), alias(), drop(), distinct(), union(), join()",Apply transformations on sample sales data,Spark Docs + Kaggle datasets
+27,Actions,"collect(), count(), show(), take(), first(), foreach(), reduce()",Compare lazy evaluation and execution,Spark Documentation
+28,Spark SQL,"createOrReplaceTempView(), SQL queries, aggregations, joins, window functions",Query DataFrames using SQL syntax,https://spark.apache.org/docs/latest/sql-programming-guide.html
+29,File Handling in Spark,"Read/write CSV, JSON, Parquet, ORC, schema management, partitioned files",Convert CSV → Parquet,https://spark.apache.org/docs/latest/sql-data-sources.html
+30,Partitioning,"Repartition(), coalesce(), partition pruning, skew handling, partition strategy",Optimize large dataset partitioning,"Spark Performance Docs,https://youtu.be/CY_WaxCxJco?si=O88Fli_-cfEVxtBt"
+31,Performance Optimization,"Cache(), Persist(), Broadcast Join, Predicate Pushdown, Catalyst Optimizer, Shuffle concepts",Tune slow Spark job,https://www.youtube.com/watch?v=KnUXztKueMU&list=PLWAuYt0wgRcLCtWzUxNg4BjnYlCZNEVth
+32,Mini ETL Project,"Read source files, transformations, cleansing, loading target file",Build CSV → Parquet ETL Pipeline,GitHub Project
+33,Revision,"Spark Architecture, DataFrames, Transformations, Actions, SQL, Optimization",Practice PySpark interview questions,Spark Exercises + Mock Interviews
+34,Cloud Basics,"Cloud concepts, IaaS, PaaS, SaaS, Regions, Availability Zones, Storage, Compute",Compare AWS and Azure services,AWS & Azure documentation
+35,AWS Track,"S3, IAM, EC2, Glue, Athena, Redshift basics, Security concepts",Create S3 bucket and upload files,"https://aws.amazon.com/getting-started/ ; https://docs.aws.amazon.com/glue/,Youtube-https://youtu.be/Ae3xyW2Ef0c?si=cfxnlj6swnHpBTu-,https://youtu.be/X8Fin2zMKK4?si=8U16G13TZwidhv-p,https://www.youtube.com/watch?v=QPcvAM1OAlQ&list=PLOlK8ytA0MgjYGVrz0hS4w3UPQ1-VV2uX"
+36,Azure Track,"ADLS Gen2, Azure Data Factory, Azure SQL, Synapse basics, Managed Identity",Create Storage Account and upload data,"https://learn.microsoft.com/en-us/azure/ ; https://learn.microsoft.com/en-us/azure/data-factory/,Youtube-https://youtu.be/bSx3DbJNQk4?si=dhS0kN0iupX6nW1q,https://www.youtube.com/watch?v=MD2ZwGtKE5M&list=PLOlK8ytA0MggTm3pkGSfupleGB1cgcuZt"
+,Databricks,"Workspace, Clusters, Notebooks, DBFS, Jobs, Delta Lake basics, Unity log, Time Travel",Run notebooks and create Delta table,"https://community.databricks.com/ ; https://docs.databricks.com/,Youtube-https://youtu.be/7pee6_Sq3VY?si=BFQ6wAcEcoFviRcc"
+,Microsoft Fabrics,"Azure platform, one solution for everything ",,"https://youtu.be/a7UZ9WKj9yo?si=n4Y16zdh9rKKnI_S,https://youtu.be/jTDSP7KBavI?si=IDQNM0pFVUy_AlNl,"
+37,Cloud Integration,"Spark with ADLS/S3, Secrets management, Mount points, Cloud storage access",Read cloud files using Spark,Azure + AWS Spark integration tutorials
+38,Youtube Learning Tutorial,AZURE/ AWS Track,"Clean raw dataset and prepare staging layer, Medelian Architecture","For your 60-day roadmap, I would prioritize channels in this order:
+
+Ansh Lamba (Azure, Databricks, ADF)
+Darshil Parmar (end-to-end projects)
+Data with Marc (Airflow, Spark, Docker)
+CodeBasics (SQL, data warehousing)
+TechTFQ (SQL interviews)
+Seattle Data Guy (career + architecture)
+Krish Naik (Python and data engineering concepts), Learnby Doing it (Interview focussed learning)
+
+These seven channels alone are enough to build 3–5 strong Data Engineering projects and prepare for most SQL, Python, Spark, Azure, and ETL interviews."
+39,Project Work,"Database Loading, Incremental Loads, Upsert Logic, Data Validation",Load transformed data into PostgreSQL/MySQL,"Darshil Parmar YouTube • Search: ""Spotify ETL Pipeline"" • GitHub projects from Darshil's channel"
+40,Project Work,"Scheduling Basics, Cron Jobs, Airflow DAGs, Retries, Monitoring",Automate ETL using scheduler,https://youtu.be/0GTZ-12hYtU?si=GvQFbB9E90GIbCIK
+42,Project Completion,"Documentation, Architecture Diagram, README Creation",Publish project to GitHub,Draw.io Diagram Tool • GitHub Docs
+43,Project 2 Start,"PySpark Pipeline Design, SparkSession, ETL Architecture",Create Spark ETL project structure,https://youtu.be/94w6hPk7nkM?si=VX6p6lT13hTRF9Ai
+44,Cloud Storage,"ADLS Gen2, S3, Blob Storage, Cloud Authentication",Integrate Spark with S3/ADLS,AWS Getting Started • Azure Learn Data Factory
+45,Optimization,"Repartition, Coalesce, Cache, Persist, Broadcast Join",Optimize Spark pipeline performance,https://youtu.be/94w6hPk7nkM?si=VX6p6lT13hTRF9Ai
+46,Dashboard Basics,"Power BI Basics, KPI Design, Data Modeling",Create dashboard for ETL output,Microsoft Power BI Learning
+47,Finalize Projects,"Documentation, Screenshots, Architecture Diagrams",Upload all projects to GitHub,GitHub Portfolio Guide
+48,Resume Building,"ATS Resume Structure, Keywords, Metrics, Projects",Update resume with projects,Overleaf Resume Templates • Canva Resume Templates
+49,LinkedIn Optimization,"Headline, About, Featured Section, Skills",Update LinkedIn profile,https://youtu.be/xS2gks_c6G8?si=mQxnSdzxXNMI8Pjl
+50,GitHub Cleanup,"Repository Structure, README, Folder Standards,Linux/CLI: cd, ls, grep, cat, pipe, chmod, cron, ssh basics
+Git: init, add, commit, push, pull, branch, merge, .gitignore",Organize repositories,GitHub Docs
+51,Networking,"Recruiter Outreach, Referrals, Community Participation",Connect with recruiters,LinkedIn • Reddit Data Engineering Community
+52,SQL Interview Prep,"Window Functions, CTEs, Ranking Functions",Solve SQL interview questions,"LeetCode Database Problems • StrataScratch, Interview question bank-https://www.geeksforgeeks.org/data-engineering/data-engineer-interview-questions/,https://www.geeksforgeeks.org/sql/sql-interview-questions/"
+53,Python Interview Prep,"Parsing, Dictionaries, Sets, File Handling, APIs",Solve Python coding questions,"LeetCode Hash Table Problems • NeetCode Roadmap,Interview question bank-https://www.geeksforgeeks.org/python/python-interview-questions/"
+,Data modelling and data warehousing interview prep,"schema design, architecture, system design,etc",Study Interview focuseed question,"Interview question bank-https://www.ambitionbox.com/skills/data-modeling-interview-questions,https://www.datacamp.com/blog/data-warehouse-interview-questions,https://www.geeksforgeeks.org/gate/database-design-modeling-interview-questions/"
+54,PySpark  interview Revision,"DataFrames, Joins, Window Functions, Optimization",Revise Spark concepts,"Apache Spark Documentation,https://www.geeksforgeeks.org/python/python-interview-questions/"
+55,Mock Interviews,"SQL, Python, Spark, Project Explanation",Conduct mock interviews,Pramp • Interviewing.io
+56,Job Applications,"ATS Keywords, Resume Customization",Apply to 10–15 jobs daily,LinkedIn Jobs • Naukri • Indeed Jobs
+57,EXTRA,,,
+58,Certifications,AWS-Certification,Entry level aws certification,Youtube link-https://www.youtube.com/watch?v=NhDYbskXRgc
+59,Certifications,,Data Engineering aligned-Advance,"Question dump Youtube-https://www.youtube.com/watch?v=nHxsm6j1AvU&list=PLVhESdqFWd1mGx9BfdZQxDyYORtAiRHjG,https://www.youtube.com/watch?v=6G0bLDIcO7Y"
+60,AI Data Engineer,"RAG, Vectordata base, LLM, Langraph and Agentic AI",Study this for staying future proof with AI,"https://www.youtube.com/watch?v=rV3HJ4LEZ7k,AI data engineer bootcamp-https://www.youtube.com/watch?v=kHq77-I1ZjE"

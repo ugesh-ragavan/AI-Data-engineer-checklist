@@ -9,7 +9,7 @@ import com.example.data.entity.RoadmapTrack
  * 2) Get started with AI to build a complete AI product
  */
 fun seedRoadmapItems(): List<RoadmapItemEntity> =
-    dataEngineerRoadmap() + aiProductRoadmap()
+    dataEngineerRoadmap() + aiProductRoadmap() + seedDeJobSwitchProRoadmap()
 
 private fun deItem(
     sectionNumber: Int,
