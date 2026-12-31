@@ -104,10 +104,37 @@ fun RoadmapScreen(
         RoadmapTrack.DE_JOB_SWITCH_PRO -> extra.badgeBlush
     }
 
-    var collapsedKeys by rememberSaveable { mutableStateOf(setOf<String>()) }
+    var expandedKeys by rememberSaveable { mutableStateOf(setOf<String>()) }
+    var lastAutoSectionByTrack by rememberSaveable { mutableStateOf(hashMapOf<String, Int>()) }
     var showAddDialog by remember { mutableStateOf(false) }
     var editingItem by remember { mutableStateOf<RoadmapItemEntity?>(null) }
     var deletingItem by remember { mutableStateOf<RoadmapItemEntity?>(null) }
+
+    val loadedTrackKey = state.roadmapSections.firstOrNull()?.items?.firstOrNull()?.trackKey
+    val currentSectionNumber = remember(state.roadmapSections) {
+        state.roadmapSections
+            .firstOrNull { it.totalCount > 0 && it.completedCount < it.totalCount }
+            ?.sectionNumber
+    }
+
+    LaunchedEffect(activeTrack.key, loadedTrackKey, currentSectionNumber) {
+        if (state.roadmapSections.isEmpty() || loadedTrackKey != activeTrack.key) return@LaunchedEffect
+        val targetSection = currentSectionNumber ?: -1
+        val previousAuto = lastAutoSectionByTrack[activeTrack.key]
+        if (previousAuto != targetSection) {
+            val updatedMap = HashMap(lastAutoSectionByTrack)
+            updatedMap[activeTrack.key] = targetSection
+            lastAutoSectionByTrack = updatedMap
+
+            val trackPrefix = "${activeTrack.key}_"
+            val otherTracksExpanded = expandedKeys.filterNot { it.startsWith(trackPrefix) }.toSet()
+            expandedKeys = if (currentSectionNumber != null) {
+                otherTracksExpanded + "${trackPrefix}$currentSectionNumber"
+            } else {
+                otherTracksExpanded
+            }
+        }
+    }
 
     val existingSections = remember(state.roadmapSections) {
         state.roadmapSections.map { it.sectionNumber to it.sectionTitle }
@@ -220,8 +247,8 @@ fun RoadmapScreen(
                     items = state.roadmapSections,
                     key = { _, group -> "${activeTrack.key}_${group.sectionNumber}" }
                 ) { index, section ->
-                    val collapseKey = "${activeTrack.key}_${section.sectionNumber}"
-                    val isExpanded = collapseKey !in collapsedKeys
+                    val stageKey = "${activeTrack.key}_${section.sectionNumber}"
+                    val isExpanded = stageKey in expandedKeys
                     RoadmapStageNode(
                         section = section,
                         trackKey = activeTrack.key,
@@ -230,10 +257,10 @@ fun RoadmapScreen(
                         isLast = index == state.roadmapSections.lastIndex,
                         isExpanded = isExpanded,
                         onToggleExpand = {
-                            collapsedKeys = if (isExpanded) {
-                                collapsedKeys + collapseKey
+                            expandedKeys = if (isExpanded) {
+                                expandedKeys - stageKey
                             } else {
-                                collapsedKeys - collapseKey
+                                expandedKeys + stageKey
                             }
                         },
                         onToggleItem = onToggleItem,
